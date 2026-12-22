@@ -40,7 +40,7 @@ class BuildsDb:
         self._listeners.add(listener)
 
     @classmethod
-    def _build_from_row(cls, row: "sqlite3.Row") -> Build:
+    def _build_from_row(cls, row: sqlite3.Row) -> Build:
         commit_info_fields = {"repo", "target_branch", "pr", "git_commit"}
         commit_info = CommitInfo(**{k: row[k] for k in commit_info_fields})
         return Build(

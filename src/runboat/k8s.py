@@ -114,7 +114,7 @@ def _watch(
                         resource_version = event_object.metadata.resource_version
                         assert resource_version
                         yield event_type, event_object
-                except (urllib3.exceptions.TimeoutError, TimeoutError):
+                except urllib3.exceptions.TimeoutError, TimeoutError:
                     continue
         except Exception as e:
             raise WatchException(f"{e} in {list_method.__name__}") from e

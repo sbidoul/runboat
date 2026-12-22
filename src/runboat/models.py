@@ -2,7 +2,6 @@ import datetime
 import logging
 import uuid
 from enum import StrEnum
-from typing import Optional
 
 from kubernetes.client.models.v1_deployment import V1Deployment
 from pydantic import BaseModel, ConfigDict
@@ -66,7 +65,7 @@ class Build(BaseModel):
         )
 
     @classmethod
-    async def from_name(cls, build_name: str) -> Optional["Build"]:
+    async def from_name(cls, build_name: str) -> Build | None:
         """Create a Build model by reading the k8s api."""
         deployment = await k8s.read_deployment(build_name)
         if deployment is None:
@@ -74,7 +73,7 @@ class Build(BaseModel):
         return cls.from_deployment(deployment)
 
     @classmethod
-    def from_deployment(cls, deployment: V1Deployment) -> "Build":
+    def from_deployment(cls, deployment: V1Deployment) -> Build:
         return Build(
             name=deployment.metadata.labels["runboat/build"],
             deployment_name=deployment.metadata.name,
