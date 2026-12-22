@@ -2,7 +2,7 @@ import logging
 from enum import Enum
 from typing import Any
 
-import httpx
+import httpx2
 from pydantic import BaseModel, field_validator
 
 from .exceptions import NotFoundOnGitHub
@@ -12,7 +12,7 @@ _logger = logging.getLogger(__name__)
 
 
 async def _github_request(method: str, url: str, json: Any = None) -> Any:
-    async with httpx.AsyncClient() as client:
+    async with httpx2.AsyncClient() as client:
         full_url = f"https://api.github.com{url}"
         headers = {
             "Accept": "application/vnd.github.v3+json",
@@ -80,7 +80,7 @@ async def notify_status(
                 "context": "runboat/build",
             },
         )
-    except httpx.HTTPStatusError as e:
+    except httpx2.HTTPStatusError as e:
         _logger.error(
             f"Failed to post GitHub commit status (code {e.response.status_code}):\n"
             f"{e.response.text}"

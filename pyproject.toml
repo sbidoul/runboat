@@ -11,9 +11,9 @@ classifiers = [
 ]
 dependencies = [
     "ansi2html",
-    "fastapi[all]>=0.112",
+    "fastapi>=0.112",
     "gunicorn",
-    "httpx",
+    "httpx2",
     "jinja2",
     "kubernetes",
     "pydantic>=2",
@@ -94,3 +94,4 @@ warn_required_dynamic_aliases = true
 
 [tool.pip-deepfreeze.sync]
 extras = "test,mypy"
+installer = "uvpip"
