@@ -1,7 +1,7 @@
 import datetime
 import logging
 import uuid
-from enum import Enum
+from enum import StrEnum
 from typing import Optional
 
 from kubernetes.client.models.v1_deployment import V1Deployment
@@ -15,12 +15,12 @@ from .utils import slugify
 _logger = logging.getLogger(__name__)
 
 
-class BuildEvent(str, Enum):
+class BuildEvent(StrEnum):
     modified = "upd"
     removed = "del"
 
 
-class BuildStatus(str, Enum):
+class BuildStatus(StrEnum):
     stopped = "stopped"  # initialization succeeded and 0 replicas
     stopping = "stopping"  # 0 desired replicas but some are still running
     initializing = "initializing"  # to initialize or initializing
@@ -30,7 +30,7 @@ class BuildStatus(str, Enum):
     undeploying = "undeploying"  # undeploying, will be deleted after cleanup
 
 
-class BuildInitStatus(str, Enum):
+class BuildInitStatus(StrEnum):
     todo = "todo"  # to initialize and start as soon as there is capacity
     started = "started"  # initialization job running
     succeeded = "succeeded"  # initialization job succeeded

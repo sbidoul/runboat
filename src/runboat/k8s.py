@@ -6,7 +6,7 @@ import subprocess
 import tempfile
 from collections.abc import Callable, Generator
 from contextlib import contextmanager
-from enum import Enum
+from enum import StrEnum
 from importlib import resources
 from pathlib import Path
 from typing import Any, NotRequired, TypedDict, cast
@@ -134,7 +134,7 @@ def watch_jobs() -> Generator[V1Job]:
     yield from _watch(batchv1.list_namespaced_job, namespace=settings.build_namespace)
 
 
-class DeploymentMode(str, Enum):
+class DeploymentMode(StrEnum):
     deployment = "deployment"
     initialize = "initialize"
     cleanup = "cleanup"

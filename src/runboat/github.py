@@ -1,5 +1,5 @@
 import logging
-from enum import Enum
+from enum import StrEnum
 from typing import Any
 
 import httpx2
@@ -57,7 +57,7 @@ async def get_pull_info(repo: str, pr: int) -> CommitInfo:
     )
 
 
-class GitHubStatusState(str, Enum):
+class GitHubStatusState(StrEnum):
     error = "error"
     failure = "failure"
     pending = "pending"
