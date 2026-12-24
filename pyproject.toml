@@ -15,7 +15,7 @@ dependencies = [
     "gunicorn",
     "httpx2",
     "jinja2",
-    "kubernetes",
+    "kubernetes==34.*",  # https://github.com/sbidoul/runboat/issues/168
     "pydantic>=2",
     "pydantic-settings",
     "rich",
@@ -25,16 +25,14 @@ dependencies = [
 requires-python = "==3.15.*"
 dynamic = ["version", "description"]
 
-[project.optional-dependencies]
-test = [
+[dependency-groups]
+dev = [
+    "mypy>=0.930",
     "pytest",
     "pytest-asyncio",
     "pytest-cov",
     "pytest-dotenv",
     "pytest-mock",
-]
-mypy = [
-    "mypy>=0.930",
 ]
 
 [project.urls]
@@ -89,9 +87,3 @@ ignore_missing_imports = true
 init_forbid_extra = true
 init_typed = true
 warn_required_dynamic_aliases = true
-
-# pip-deepfreeze
-
-[tool.pip-deepfreeze.sync]
-extras = "test,mypy"
-installer = "uvpip"
