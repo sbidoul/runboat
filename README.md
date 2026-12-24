@@ -167,7 +167,7 @@ RUNBOAT_REPOS=[{"repo": "^oca/.*", "branch": "^15.0$", "builds": [{"image": "ghc
 
 - setup environment variables (start from `.env.sample`, the meaning of the environment
   variables is documented in [settings.py](./src/runboat/settings.py))
-- install uv and run `uv sync --extra test`
+- install uv and run `uv sync`
 - run with `uv run uvicorn runboat.app:app --log-config=log-config.yaml`
 - api documentation is at `http://localhost:8000/docs`
 - run tests with `uv run pytest` (environment variables used in tests are declared in

@@ -9,9 +9,9 @@ RUN curl -L \
   && chmod +x /usr/local/bin/kubectl
 
 COPY --from=ghcr.io/astral-sh/uv:latest /uv /usr/local/bin/uv
-ENV UV_SYSTEM_PYTHON=1
 ENV UV_COMPILE_BYTECODE=1
 ENV UV_LINK_MODE=copy
+ENV UV_NO_DEV=1
 
 WORKDIR /app
 
@@ -20,24 +20,23 @@ COPY pyproject.toml uv.lock ./
 
 # Install dependencies
 RUN --mount=type=cache,target=/root/.cache/uv \
-    uv sync --locked --no-install-project --no-dev
+    uv sync --locked --no-install-project
 
 # Install the project
-COPY src/ /app/
-COPY README.md ./
-RUN uv sync --locked --no-dev
+COPY README.md src ./
+RUN uv sync --locked
 
 ENV RUNBOAT_REPOS='[{"repo": "^oca/.*", "branch": "^15.0$", "builds": [{"image": "ghcr.io/oca/oca-ci/py3.8-odoo15.0:latest"}]}]'
 ENV RUNBOAT_API_ADMIN_USER="admin"
-ENV RUNBOAT_API_ADMIN_PASSWD="admin"
+#ENV RUNBOAT_API_ADMIN_PASSWD="admin"
 ENV RUNBOAT_BUILD_NAMESPACE=runboat-builds
 ENV RUNBOAT_BUILD_DOMAIN=runboat-builds.example.com
 ENV RUNBOAT_BUILD_ENV='{"PGHOST": "postgres14.runboat-builds-db", "PGPORT": "5432", "PGUSER": "runboat-build"}'
-ENV RUNBOAT_BUILD_SECRET_ENV='{"PGPASSWORD": "..."}'
+#ENV RUNBOAT_BUILD_SECRET_ENV='{"PGPASSWORD": "..."}'
 ENV RUNBOAT_BUILD_TEMPLATE_VARS='{}'
 ENV RUNBOAT_BUILD_DEFAULT_KUBEFILES_PATH=
-ENV RUNBOAT_GITHUB_TOKEN=
-ENV RUNBOAT_GITHUB_WEBHOOK_SECRET=
+#ENV RUNBOAT_GITHUB_TOKEN=
+#ENV RUNBOAT_GITHUB_WEBHOOK_SECRET=
 ENV RUNBOAT_BASE_URL=https://runboat.example.com
 ENV RUNBOAT_ADDITIONAL_FOOTER_HTML=''
 
