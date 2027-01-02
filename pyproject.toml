@@ -11,7 +11,7 @@ classifiers = [
 ]
 dependencies = [
     "ansi2html",
-    "fastapi>=0.112",
+    "fastapi>=0.170.5",
     "gunicorn",
     "httpx2",
     "jinja2",
