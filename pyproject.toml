@@ -15,7 +15,7 @@ dependencies = [
     "gunicorn",
     "httpx2",
     "jinja2",
-    "kubernetes==34.*",  # https://github.com/sbidoul/runboat/issues/168
+    "kubernetes==37.*",  # https://github.com/sbidoul/runboat/issues/168
     "pydantic>=2",
     "pydantic-settings",
     "rich",
